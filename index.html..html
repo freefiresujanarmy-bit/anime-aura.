@@ -1,0 +1,929 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>All anime</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="All anime: a multi-page directory of legal, free places to watch anime, including free and ad-supported streaming services, paid services, official YouTube channels and public-domain archives. Pages cover home with Continue watching, sources, a watchlist, an anime player for your own files sorted by category, and an about page. Signed-in viewers get lists that follow them across devices. Links only, no video is streamed from the site.">
+<style>
+/* Layout: a top navigation bar, one view shown at a time (chosen by the URL hash), content in one column on phones and a two-column layout on wide screens. */
+:root {
+  --bg: #eef6f7;
+  --surface: #ffffff;
+  --fg: #10242a;
+  --muted: #4f6a70;
+  --line: #cde2e6;
+  --accent: #b5452c;
+  --accent-ink: #ffffff;
+  --chip: #dcecef;
+  --tag: #d7efeb;
+  --tag-ink: #0f5c58;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1719;
+    --surface: #132427;
+    --fg: #e4f1f2;
+    --muted: #8fa9ad;
+    --line: #22393d;
+    --accent: #f08a6c;
+    --accent-ink: #2a100a;
+    --chip: #1b3034;
+    --tag: #173a38;
+    --tag-ink: #9fe0d8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1719;
+  --surface: #132427;
+  --fg: #e4f1f2;
+  --muted: #8fa9ad;
+  --line: #22393d;
+  --accent: #f08a6c;
+  --accent-ink: #2a100a;
+  --chip: #1b3034;
+  --tag: #173a38;
+  --tag-ink: #9fe0d8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.55 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 40px;
+  min-height: 100%;
+}
+h1, h2, h3 {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: 30px; line-height: 1.15; }
+h2 { font-size: 18px; }
+h3 { font-size: 16px; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+a { color: var(--accent); }
+
+/* Navigation */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding-block: 12px;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding-inline: max(16px, env(safe-area-inset-left, 0px));
+}
+.nav-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 700; font-size: 17px; text-decoration: none; color: var(--fg); }
+.links { display: flex; flex-wrap: wrap; gap: 4px; }
+.links a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+.links a[aria-current="page"] { background: var(--chip); color: var(--fg); font-weight: 600; }
+
+/* Views */
+main { max-width: 1040px; margin: 0 auto; padding-top: 24px; }
+.view { display: grid; gap: 24px; }
+.view[hidden] { display: none !important; }
+.lede { color: var(--muted); max-width: 64ch; }
+.acct { color: var(--muted); font-size: 13px; }
+.two { display: grid; gap: 24px; }
+@media (min-width: 900px) {
+  .two { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+}
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.search {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 5px 12px; font-size: 13px; background: var(--chip); border-color: transparent; }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.card p { color: var(--muted); font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--tag); color: var(--tag-ink); }
+.card .go {
+  margin-top: auto;
+  align-self: flex-start;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+}
+.empty { color: var(--muted); padding: 12px 0; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  align-content: start;
+}
+.panel .note { color: var(--muted); font-size: 13px; }
+.form {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+}
+.form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
+.form input, .form select, .form textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.form textarea { min-height: 60px; resize: vertical; grid-column: 1 / -1; }
+.form .actions { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.msg { color: var(--muted); font-size: 13px; min-height: 1.3em; }
+
+.watch { list-style: none; margin: 0; padding: 0; display: grid; }
+.watch li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: start;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.watch li:first-child { border-top: 0; }
+.watch .info { min-width: 0; display: grid; gap: 2px; }
+.watch .info span { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.watch .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.watch .actions a, .watch .actions button { font-size: 13px; padding: 4px 10px; }
+.watch .actions a { border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--fg); background: var(--surface); }
+
+/* Player */
+.notice { background: var(--chip); border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+.now { font-weight: 600; overflow-wrap: anywhere; }
+.controls-row { display: flex; flex-wrap: wrap; gap: 8px; }
+#vp-video { width: 100%; max-height: 70vh; background: #000; border-radius: 10px; display: block; }
+.pdrop { border: 1.5px dashed var(--line); border-radius: 12px; padding: 18px; text-align: center; color: var(--muted); display: grid; gap: 10px; justify-items: center; }
+.pdrop.over { border-color: var(--accent); color: var(--fg); }
+.pdrop select { padding: 6px 10px; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; }
+.pl { list-style: none; margin: 0; padding: 0; display: grid; }
+.pl li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.pl li:first-child { border-top: 0; }
+.pl li select { padding: 4px 8px; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; font-size: 13px; }
+.pl-name { border: 0; background: none; padding: 0; text-align: left; border-radius: 0; min-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-name[aria-current="true"] { color: var(--accent); font-weight: 600; }
+.pl li button:not(.pl-name) { font-size: 13px; padding: 4px 10px; }
+
+/* About page */
+.prose { display: grid; gap: 14px; max-width: 68ch; }
+.prose h2 { margin-top: 8px; }
+.prose p, .prose li { color: var(--fg); }
+.prose ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+.cta { display: flex; flex-wrap: wrap; gap: 8px; }
+.cta a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: var(--surface); color: var(--fg); font-size: 14px; }
+.cta a.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: border-color 0.15s ease; }
+  .card:hover { border-color: var(--accent); }
+}
+</style>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home">All anime</a>
+    <nav class="links" aria-label="Pages">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#sources" data-view="sources">Sources</a>
+      <a href="#watchlist" data-view="watchlist">Watchlist</a>
+      <a href="#player" data-view="player">Anime player</a>
+      <a href="#about" data-view="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view" id="view-home" data-view="home" aria-labelledby="home-h">
+    <div style="display:grid;gap:10px">
+      <h1 id="home-h">All anime</h1>
+      <p class="lede">Find legal places to watch anime. This site links you to free and ad-supported services, paid services, official YouTube channels and public-domain archives. It doesn't stream video itself.</p>
+      <p class="acct" id="acct" aria-live="polite"></p>
+    </div>
+    <div class="cta">
+      <a class="primary" href="#sources">Browse sources</a>
+      <a href="#watchlist">Open my watchlist</a>
+      <a href="#player">Play my files</a>
+    </div>
+    <section class="panel" aria-labelledby="cont-h">
+      <h2 id="cont-h">Continue watching</h2>
+      <ul class="watch" id="cont"></ul>
+      <p class="empty" id="cont-empty">Nothing in progress. Mark a title as Watching on your watchlist and it will appear here.</p>
+    </section>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="view" id="view-sources" data-view="sources" hidden aria-labelledby="src-h">
+    <div style="display:grid;gap:10px">
+      <h1 id="src-h">Sources</h1>
+      <p class="lede">Each service has its own catalogue. What's available depends on your country, so check the service before you search.</p>
+    </div>
+    <div class="controls" aria-label="Search and filter sources">
+      <input class="search" id="search" type="search" placeholder="Search sources, e.g. free, YouTube, Netflix" aria-label="Search sources">
+      <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+    </div>
+    <div class="sources" id="sources"></div>
+    <p class="empty" id="none" hidden>No sources match that search.</p>
+  </section>
+
+  <!-- WATCHLIST -->
+  <section class="view" id="view-watchlist" data-view="watchlist" hidden aria-labelledby="wl-h">
+    <div style="display:grid;gap:10px">
+      <h1 id="wl-h">My watchlist</h1>
+      <p class="lede" id="wl-note">Save titles you want to watch and where you found them.</p>
+    </div>
+    <div class="two">
+      <section class="panel" aria-label="Add a title">
+        <h2>Add a title</h2>
+        <form class="form" id="form">
+          <label>Title
+            <input id="t" required maxlength="120" placeholder="Anime title">
+          </label>
+          <label>Source
+            <select id="s"></select>
+          </label>
+          <label style="grid-column:1/-1">Notes
+            <textarea id="n" maxlength="300" placeholder="Episode, where you left off, etc."></textarea>
+          </label>
+          <div class="actions">
+            <button class="primary" type="submit">Add to watchlist</button>
+            <span class="msg" id="msg" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+      <section class="panel" aria-label="Saved titles">
+        <h2>Saved titles</h2>
+        <ul class="watch" id="watch"></ul>
+        <p class="empty" id="wempty">Nothing saved yet.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- PLAYER -->
+  <section class="view" id="view-player" data-view="player" hidden aria-labelledby="pl-h">
+    <div style="display:grid;gap:10px">
+      <h1 id="pl-h">Anime player</h1>
+      <p class="lede">Play anime movies and series you already have on your device. Sort them into Movies, Series, Short films or Other. Add only files you own, public-domain films or Creative Commons works that allow sharing.</p>
+    </div>
+    <div class="notice">Files are saved in this browser only and are not uploaded. Clearing your browser's site data removes them.</div>
+    <div class="two">
+      <section class="panel" aria-label="Video">
+        <video id='vp-video' controls preload='metadata' playsinline></video>
+        <div class="now" id="vp-now">No video selected</div>
+        <div class="controls-row">
+          <button type="button" id="vp-prev" disabled>Previous</button>
+          <button type="button" id="vp-next" disabled>Next</button>
+        </div>
+        <p class="empty" id="vp-hint">Add a video file to start. Playback begins when you press play.</p>
+        <p class="msg" id="vp-status" aria-live="polite"></p>
+      </section>
+      <aside class="panel" aria-label="Library">
+        <div class="pdrop" id="vp-drop" tabindex="0" role="button" aria-label="Add video files">
+          <span>Drop video files here, or</span>
+          <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)">Category for new files
+            <select id="vp-newcat"></select>
+          </label>
+          <button class="primary" id="vp-pick" type="button">Choose files</button>
+          <input id='vp-file' type='file' accept='video/*' multiple hidden>
+        </div>
+        <h2>Library</h2>
+        <div class="chips" id="vp-cats" role="group" aria-label="Filter by category"></div>
+        <ul class="pl" id="vp-list"></ul>
+        <p class="empty" id="vp-empty">Your library is empty.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="view-about" data-view="about" hidden aria-labelledby="about-h">
+    <h1 id="about-h">About</h1>
+    <div class="prose">
+      <h2>What this is</h2>
+      <p>All anime is a directory of legal places to watch anime, free and paid. Every title you find is on a service that offers it through its own licence, or it's public-domain material from an archive.</p>
+      <h2>Where content comes from</h2>
+      <p>This site doesn't host, stream or download anime. Each card links to a service's own website or to an official channel. Catalogues differ by country and change often, so check the service before you search. This guide and its listings are in English, and the sources it links to are ones with English menus or subtitles.</p>
+      <h2>Your watchlist and sign-in</h2>
+      <ul>
+        <li>Without signing in, your watchlist stays in this browser.</li>
+        <li>When you sign in to claude.ai, your watchlist and Continue watching list sync to your account and across your devices. Only you can see them.</li>
+        <li>Clearing your browser's site data removes a local watchlist. Items saved to your account aren't affected.</li>
+      </ul>
+      <h2>Your files in the player</h2>
+      <p>Files you add to the Anime player are saved in your browser only. They are never uploaded. Add only files you have the right to watch.</p>
+      <h2>Owner</h2>
+      <p>This site is run by Sujan.</p>
+      <h2>Free and paid</h2>
+      <p>The directory lists free and ad-supported services, public-domain archives and paid subscription services. Paid services are marked Paid and need a subscription or purchase.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var SOURCES = [
+    { id: "crunchyroll", name: "Crunchyroll", type: "Ad-supported",
+      desc: "A large anime catalogue with a free, ad-supported tier. Some titles need a paid plan.",
+      url: "https://www.crunchyroll.com/" },
+    { id: "tubi", name: "Tubi", type: "Free",
+      desc: "Free, ad-supported streaming with a selection of anime alongside other films and shows.",
+      url: "https://tubitv.com/" },
+    { id: "pluto", name: "Pluto TV", type: "Free",
+      desc: "Free live channels and on-demand content, including anime channels in some regions.",
+      url: "https://pluto.tv/" },
+    { id: "roku", name: "The Roku Channel", type: "Free",
+      desc: "Free, ad-supported channels and on-demand titles, with some anime included. Availability varies by device and country.",
+      url: "https://therokuchannel.roku.com/" },
+    { id: "youtube", name: "YouTube (official channels)", type: "Free",
+      desc: "Many studios and distributors post full episodes, previews and shorts on their own verified channels.",
+      url: "https://www.youtube.com/results?search_query=anime+official+channel" },
+    { id: "archive", name: "Internet Archive", type: "Public domain",
+      desc: "A library of public-domain and openly licensed films, including some early Japanese animation.",
+      url: "https://archive.org/search?query=anime&sort=-downloads" },
+    { id: "adultswim", name: "Adult Swim", type: "Ad-supported",
+      desc: "Free episodes of anime from Adult Swim's catalogue, with ads. Availability varies by region.",
+      url: "https://www.adultswim.com/" },
+    { id: "museasia", name: "Muse Asia (YouTube)", type: "Free",
+      desc: "Official Muse Asia channel with free, licensed anime episodes and clips on YouTube.",
+      url: "https://www.youtube.com/results?search_query=muse+asia+anime" },
+    { id: "aniones", name: "Ani-One Asia (YouTube)", type: "Free",
+      desc: "Official Ani-One Asia channel with free, licensed anime on YouTube. Availability varies by region.",
+      url: "https://www.youtube.com/results?search_query=ani-one+asia+anime" },
+    { id: "plex", name: "Plex", type: "Free",
+      desc: "Free, ad-supported movies and TV shows, plus free live channels. Anime availability varies, so search the site for the title.",
+      url: "https://www.plex.tv/" },
+    { id: "netflix", name: "Netflix", type: "Paid",
+      desc: "A subscription service with a large anime catalogue, including Netflix originals and licensed series.",
+      url: "https://www.netflix.com/" },
+    { id: "hulu", name: "Hulu", type: "Paid",
+      desc: "A subscription service with an anime section and a range of licensed series.",
+      url: "https://www.hulu.com/" },
+    { id: "hidive", name: "HIDIVE", type: "Paid",
+      desc: "A subscription service focused on anime, with simulcasts and a wide back catalogue.",
+      url: "https://www.hidive.com/" },
+    { id: "prime", name: "Prime Video", type: "Paid",
+      desc: "A subscription service with licensed anime, included with some Prime memberships and available to rent or buy.",
+      url: "https://www.primevideo.com/" },
+    { id: "adn", name: "Anime Digital Network", type: "Paid",
+      desc: "A subscription service dedicated to anime, with simulcasts and a large back catalogue. Available in selected regions.",
+      url: "https://animationdigitalnetwork.com/" }
+  ];
+
+  var VIEWS = ['home', 'sources', 'watchlist', 'player', 'about'];
+  var FILTERS = ["All", "Free", "Ad-supported", "Public domain", "Paid"];
+  var PCATS = ['Movies', 'Series', 'Short films', 'Other'];
+  var activeFilter = "All";
+  var query = "";
+  var LOCAL_KEY = "freeAnimeWatchlist";
+
+  var items = [];          // { id, title, source, notes, watching, updated }
+  var mode = "local";      // "local" (this browser) or "account" (signed in, synced)
+  var colRef = null;
+  var loadTimer = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function newId() {
+    return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  }
+  function sourceOf(id) {
+    return SOURCES.filter(function (x) { return x.id === id; })[0] || null;
+  }
+  function sourceName(id) {
+    var s = sourceOf(id);
+    return s ? s.name : "Other";
+  }
+  function normalize(x) {
+    return {
+      id: String(x.id || newId()),
+      title: String(x.title || ""),
+      source: String(x.source || "other"),
+      notes: String(x.notes || ""),
+      watching: !!x.watching,
+      updated: Number(x.updated) || 0
+    };
+  }
+  function sortedItems() {
+    return items.slice().sort(function (a, b) { return b.updated - a.updated; });
+  }
+
+  // ---- Routing: one view per URL hash ----
+  function currentView() {
+    var h = (location.hash || "").replace(/^#/, "");
+    return VIEWS.indexOf(h) >= 0 ? h : "home";
+  }
+  function showView() {
+    var v = currentView();
+    document.querySelectorAll(".view").forEach(function (sec) {
+      sec.hidden = sec.getAttribute("data-view") !== v;
+    });
+    document.querySelectorAll(".links a").forEach(function (a) {
+      if (a.getAttribute("data-view") === v) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    var names = { home: "All anime", sources: "Sources", watchlist: "Watchlist", player: "Anime player", about: "About" };
+    document.title = v === "home" ? "All anime" : names[v] + " \u2014 All anime";
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", showView);
+
+  // ---- Sources ----
+  function matches(s) {
+    var typeOk = activeFilter === "All" || s.type === activeFilter;
+    var q = query.trim().toLowerCase();
+    var textOk = !q || (s.name + " " + s.type + " " + s.desc).toLowerCase().indexOf(q) !== -1;
+    return typeOk && textOk;
+  }
+  function renderChips() {
+    var box = $("chips");
+    box.textContent = "";
+    FILTERS.forEach(function (f) {
+      var b = el("button", "chip", f);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(activeFilter === f));
+      b.addEventListener("click", function () { activeFilter = f; renderChips(); renderSources(); });
+      box.appendChild(b);
+    });
+  }
+  function renderSources() {
+    var box = $("sources");
+    box.textContent = "";
+    var list = SOURCES.filter(matches);
+    $("none").hidden = list.length > 0;
+    list.forEach(function (s) {
+      var card = el("article", "card");
+      card.appendChild(el("h3", null, s.name));
+      var tags = el("div", "tags");
+      tags.appendChild(el("span", "tag", s.type));
+      card.appendChild(tags);
+      card.appendChild(el("p", null, s.desc));
+      var go = el("a", "go", "Open " + s.name.split(" (")[0] + " \u2192");
+      go.href = s.url;
+      go.target = "_blank";
+      go.rel = "noopener noreferrer";
+      card.appendChild(go);
+      box.appendChild(card);
+    });
+  }
+  function renderSourceOptions() {
+    var sel = $("s");
+    sel.textContent = "";
+    SOURCES.forEach(function (s) {
+      var o = el("option", null, s.name);
+      o.value = s.id;
+      sel.appendChild(o);
+    });
+    var other = el("option", null, "Other");
+    other.value = "other";
+    sel.appendChild(other);
+  }
+
+  // ---- Lists ----
+  function actionLink(src) {
+    var a = el("a", null, "Open");
+    a.href = src.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+  function renderContinue() {
+    var box = $("cont");
+    box.textContent = "";
+    var list = sortedItems().filter(function (it) { return it.watching; });
+    $("cont-empty").hidden = list.length > 0;
+    list.forEach(function (it) {
+      var li = el("li");
+      var info = el("div", "info");
+      info.appendChild(el("h3", null, it.title));
+      info.appendChild(el("span", null, sourceName(it.source) + (it.notes ? " \u2014 " + it.notes : "")));
+      li.appendChild(info);
+      var acts = el("div", "actions");
+      var src = sourceOf(it.source);
+      if (src) acts.appendChild(actionLink(src));
+      var done = el("button", null, "Done");
+      done.type = "button";
+      done.setAttribute("aria-label", "Mark " + it.title + " as done");
+      done.addEventListener("click", function () {
+        upsert(Object.assign({}, it, { watching: false, updated: Date.now() }));
+      });
+      acts.appendChild(done);
+      li.appendChild(acts);
+      box.appendChild(li);
+    });
+  }
+  function renderWatch() {
+    var box = $("watch");
+    box.textContent = "";
+    var list = sortedItems();
+    $("wempty").hidden = list.length > 0;
+    list.forEach(function (it) {
+      var li = el("li");
+      var info = el("div", "info");
+      info.appendChild(el("h3", null, it.title));
+      info.appendChild(el("span", null, sourceName(it.source) + (it.notes ? " \u2014 " + it.notes : "")));
+      li.appendChild(info);
+
+      var acts = el("div", "actions");
+      var src = sourceOf(it.source);
+      if (src) acts.appendChild(actionLink(src));
+
+      var watchBtn = el("button", null, it.watching ? "Watching" : "Mark watching");
+      watchBtn.type = "button";
+      watchBtn.setAttribute("aria-pressed", String(it.watching));
+      watchBtn.setAttribute("aria-label", (it.watching ? "Stop watching " : "Mark watching ") + it.title);
+      watchBtn.addEventListener("click", function () {
+        upsert(Object.assign({}, it, { watching: !it.watching, updated: Date.now() }));
+      });
+      acts.appendChild(watchBtn);
+
+      var rm = el("button", null, "Remove");
+      rm.type = "button";
+      rm.setAttribute("aria-label", "Remove " + it.title);
+      rm.addEventListener("click", function () { remove(it.id); });
+      acts.appendChild(rm);
+
+      li.appendChild(acts);
+      box.appendChild(li);
+    });
+  }
+  function renderAll() {
+    renderChips();
+    renderSources();
+    renderContinue();
+    renderWatch();
+  }
+
+  // ---- Storage: this browser (local) or the signed-in account (db) ----
+  function loadLocal() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+      return Array.isArray(parsed) ? parsed.map(normalize) : [];
+    } catch (e) { return []; }
+  }
+  function saveLocal() {
+    try { localStorage.setItem(LOCAL_KEY, JSON.stringify(items)); return true; }
+    catch (e) { return false; }
+  }
+  function toDoc(it) {
+    return { title: it.title, source: it.source, notes: it.notes, watching: it.watching, updated: it.updated };
+  }
+  function fail(msg) { $("msg").textContent = msg; }
+
+  function upsert(it) {
+    if (mode === "account") {
+      colRef.doc(it.id).set(toDoc(it)).catch(function () {
+        fail("Couldn't save to your account. Check your connection and try again.");
+      });
+      return;
+    }
+    var i = items.findIndex(function (x) { return x.id === it.id; });
+    if (i >= 0) items[i] = it; else items.unshift(it);
+    if (!saveLocal()) fail("Your browser blocked saving, so changes last for this visit only.");
+    renderAll();
+  }
+  function remove(id) {
+    if (mode === "account") {
+      colRef.doc(id).delete().catch(function () {
+        fail("Couldn't remove that item. Check your connection and try again.");
+      });
+      return;
+    }
+    items = items.filter(function (x) { return x.id !== id; });
+    saveLocal();
+    renderAll();
+  }
+
+  function showSignedOut() {
+    $("acct").textContent = "Sign in to keep your watchlist and Continue watching list on every device. Until then, this browser keeps a local copy.";
+    $("wl-note").textContent = "Saved in this browser until you sign in.";
+  }
+  function subscribeAccount(db, uid) {
+    mode = "account";
+    colRef = db.collection("data/users/" + uid);
+    $("acct").textContent = "Signed in. Your watchlist and Continue watching list sync across your devices.";
+    $("wl-note").textContent = "Saved to your account and synced across your devices.";
+    loadTimer = setTimeout(function () {
+      $("acct").textContent = "Your saved list can't be reached yet. It may be out of date.";
+    }, 10000);
+    colRef.onSnapshot(function (snap) {
+      if (!snap.metadata.fromCache) {
+        clearTimeout(loadTimer);
+        $("acct").textContent = "Signed in. Your watchlist and Continue watching list sync across your devices.";
+      }
+      items = snap.docs.filter(function (d) { return d.exists; }).map(function (d) {
+        return normalize(Object.assign({ id: d.id }, d.data()));
+      });
+      renderAll();
+    }, function () {
+      clearTimeout(loadTimer);
+      $("acct").textContent = "Couldn't load your saved list. Your changes may not be saved.";
+    });
+  }
+
+  // ---- Anime player: files live in this browser (IndexedDB) ----
+  var VDB_NAME = 'allAnimePlayer', VDB_STORE = 'videos';
+  function vdbOpen() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) { reject(new Error('no indexeddb')); return; }
+      var req = indexedDB.open(VDB_NAME, 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore(VDB_STORE, { keyPath: 'id' }); };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error); };
+    });
+  }
+  function vdbRun(mode, fn) {
+    return vdbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(VDB_STORE, mode);
+        var req = fn(tx.objectStore(VDB_STORE));
+        tx.oncomplete = function () { db.close(); resolve(req.result); };
+        tx.onerror = function () { db.close(); reject(tx.error); };
+        tx.onabort = function () { db.close(); reject(tx.error); };
+      });
+    });
+  }
+  function vdbPut(rec) { return vdbRun('readwrite', function (s) { return s.put(rec); }); }
+  function vdbDelete(id) { return vdbRun('readwrite', function (s) { return s.delete(id); }).catch(function () {}); }
+
+  var vfiles = [], vcur = -1, vfilter = 'All';
+  var vvideo = $('vp-video');
+
+  function vvisible() {
+    var idx = [];
+    vfiles.forEach(function (f, i) {
+      if (vfilter === 'All' || f.category === vfilter) idx.push(i);
+    });
+    return idx;
+  }
+  function vrender() {
+    var chips = $('vp-cats');
+    chips.textContent = '';
+    ['All'].concat(PCATS).forEach(function (c) {
+      var b = el('button', 'chip', c);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(vfilter === c));
+      b.addEventListener('click', function () { vfilter = c; vrender(); });
+      chips.appendChild(b);
+    });
+
+    var list = $('vp-list');
+    list.textContent = '';
+    var idx = vvisible();
+    $('vp-empty').textContent = vfiles.length ? 'No videos in this category yet.' : 'Your library is empty.';
+    $('vp-empty').hidden = idx.length > 0;
+    idx.forEach(function (i) {
+      var f = vfiles[i];
+      var li = el('li');
+      var nb = el('button', 'pl-name', f.name);
+      nb.type = 'button';
+      nb.setAttribute('aria-current', String(i === vcur));
+      nb.addEventListener('click', function () { vplay(i); });
+      var sel = el('select');
+      sel.setAttribute('aria-label', 'Category for ' + f.name);
+      PCATS.forEach(function (c) {
+        var o = el('option', null, c);
+        o.value = c;
+        sel.appendChild(o);
+      });
+      sel.value = f.category;
+      sel.addEventListener('change', function () { vsetCategory(i, sel.value); });
+      var rm = el('button', null, 'Remove');
+      rm.type = 'button';
+      rm.setAttribute('aria-label', 'Remove ' + f.name);
+      rm.addEventListener('click', function () { vremove(i); });
+      li.appendChild(nb);
+      li.appendChild(sel);
+      li.appendChild(rm);
+      list.appendChild(li);
+    });
+    $('vp-prev').disabled = idx.length < 2;
+    $('vp-next').disabled = idx.length < 2;
+  }
+  function vplay(i) {
+    if (i < 0 || i >= vfiles.length) return;
+    vcur = i;
+    vvideo.src = vfiles[i].url;
+    $('vp-now').textContent = vfiles[i].name;
+    $('vp-hint').hidden = true;
+    $('vp-status').textContent = '';
+    vvideo.play().catch(function () { $('vp-status').textContent = 'Press play to start this video.'; });
+    vrender();
+  }
+  function vstep(d) {
+    var idx = vvisible();
+    if (!idx.length) return;
+    var pos = idx.indexOf(vcur);
+    var next = pos === -1 ? (d > 0 ? 0 : idx.length - 1) : (pos + d + idx.length) % idx.length;
+    vplay(idx[next]);
+  }
+  function vsetCategory(i, cat) {
+    var f = vfiles[i];
+    f.category = cat;
+    vdbPut({ id: f.id, name: f.name, blob: f.blob, added: f.added, category: cat }).catch(function () {
+      $('vp-status').textContent = "Couldn't save the category in your browser.";
+    });
+    vrender();
+  }
+  function vremove(i) {
+    var gone = vfiles.splice(i, 1)[0];
+    vdbDelete(gone.id);
+    try { URL.revokeObjectURL(gone.url); } catch (e) {}
+    if (i === vcur) {
+      vcur = -1;
+      vvideo.pause();
+      vvideo.removeAttribute('src');
+      vvideo.load();
+      $('vp-now').textContent = 'No video selected';
+      $('vp-hint').hidden = vfiles.length > 0;
+    } else if (i < vcur) {
+      vcur -= 1;
+    }
+    vrender();
+  }
+  function vadd(list) {
+    var cat = $('vp-newcat').value;
+    var added = 0, skipped = 0;
+    Array.prototype.forEach.call(list, function (f) {
+      if (f.type.indexOf('video/') === 0 || /\.(mp4|webm|mov|m4v|ogv|mkv)$/i.test(f.name)) {
+        var id = newId();
+        var when = Date.now();
+        vfiles.push({ id: id, name: f.name, url: URL.createObjectURL(f), blob: f, added: when, category: cat });
+        vdbPut({ id: id, name: f.name, blob: f, added: when, category: cat }).catch(function () {
+          $('vp-status').textContent = "Couldn't save this file in your browser. It will last for this visit only.";
+        });
+        added++;
+      } else {
+        skipped++;
+      }
+    });
+    var msg = added ? 'Added ' + added + ' video' + (added === 1 ? '' : 's') + ' to ' + cat + '.' : '';
+    if (skipped) msg += (msg ? ' ' : '') + skipped + ' file' + (skipped === 1 ? ' was' : 's were') + ' not a video this browser can play.';
+    $('vp-status').textContent = msg;
+    vrender();
+    if (vcur === -1) {
+      var idx = vvisible();
+      if (idx.length) vplay(idx[0]);
+    }
+  }
+  function vrestore() {
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    vdbRun('readonly', function (s) { return s.getAll(); }).then(function (rows) {
+      rows.sort(function (a, b) { return a.added - b.added; });
+      rows.forEach(function (r) {
+        vfiles.push({
+          id: r.id, name: r.name, url: URL.createObjectURL(r.blob), blob: r.blob,
+          added: r.added, category: PCATS.indexOf(r.category) >= 0 ? r.category : 'Other'
+        });
+      });
+      vrender();
+      if (vfiles.length) $('vp-status').textContent = 'Restored ' + vfiles.length + ' saved video' + (vfiles.length === 1 ? '' : 's') + '.';
+    }).catch(function () { /* storage unavailable: start empty */ });
+  }
+
+  var vdrop = $('vp-drop'), vinput = $('vp-file');
+  PCATS.forEach(function (c) {
+    var o = el('option', null, c);
+    o.value = c;
+    $('vp-newcat').appendChild(o);
+  });
+  $('vp-pick').addEventListener('click', function () { vinput.click(); });
+  vdrop.addEventListener('click', function (e) {
+    if (e.target.id !== 'vp-pick' && e.target.id !== 'vp-newcat') vinput.click();
+  });
+  vdrop.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target === vdrop) { e.preventDefault(); vinput.click(); }
+  });
+  vinput.addEventListener('change', function () { vadd(vinput.files); vinput.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    vdrop.addEventListener(ev, function (e) { e.preventDefault(); vdrop.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    vdrop.addEventListener(ev, function (e) { e.preventDefault(); vdrop.classList.remove('over'); });
+  });
+  vdrop.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) vadd(e.dataTransfer.files);
+  });
+  $('vp-prev').addEventListener('click', function () { vstep(-1); });
+  $('vp-next').addEventListener('click', function () { vstep(1); });
+  vvideo.addEventListener('ended', function () { vstep(1); });
+
+  // ---- Wiring ----
+  $("search").addEventListener("input", function (e) { query = e.target.value; renderSources(); });
+
+  $("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var title = $("t").value.trim();
+    if (!title) { fail("Enter a title first."); return; }
+    upsert(normalize({
+      id: newId(),
+      title: title,
+      source: $("s").value,
+      notes: $("n").value.trim(),
+      watching: false,
+      updated: Date.now()
+    }));
+    $("t").value = "";
+    $("n").value = "";
+    fail(mode === "account" ? "Added to your account." : "Added.");
+  });
+
+  // Start from this browser's copy, then switch to the account when signed in.
+  items = loadLocal();
+  renderSourceOptions();
+  renderAll();
+  vrender();
+  vrestore();
+  showSignedOut();
+  showView();
+  window.addEventListener('hashchange', showView);
+
+  var claude = window.claude;
+  if (!claude || typeof claude.use !== "function") return;
+  Promise.all([claude.use("db"), claude.use("user")]).then(function (r) {
+    var db = r[0], user = r[1];
+    if (!db || !user) return;
+    return user.id().then(function (uid) {
+      if (uid) subscribeAccount(db, uid);
+    });
+  }).catch(function () { /* stay on the local copy */ });
+})();
+</script>
+
+</body></html>
